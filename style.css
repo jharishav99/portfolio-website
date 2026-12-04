@@ -4724,54 +4724,6 @@ footer {
 }
 
 /* ============================================================
-   WHATSAPP FLOAT BUTTON
-   ============================================================ */
-.whatsapp-float {
-  position: fixed;
-  bottom: 5.5rem;
-  right: 1.5rem;
-  z-index: 999;
-  background: #25d366;
-  color: #fff;
-  border-radius: 50px;
-  padding: 0.7rem 1.2rem 0.7rem 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  text-decoration: none;
-  font-family: var(--font-sans);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  box-shadow: 0 4px 20px rgba(37, 211, 102, 0.45);
-  transition: all 0.3s;
-  animation: waBounce 3s ease-in-out infinite;
-}
-.whatsapp-float:hover {
-  background: #20ba5a;
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
-  animation: none;
-}
-.whatsapp-float-label {
-  display: inline;
-}
-@keyframes waBounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-/* Social link WhatsApp highlight */
-.whatsapp-link:hover {
-  border-color: rgba(37, 211, 102, 0.4) !important;
-}
-
-/* ============================================================
    NEPALI DECORATIVE ELEMENTS
    ============================================================ */
 .nepali-deco-left {
@@ -4813,14 +4765,6 @@ footer {
   }
   .resume-doc-preview {
     display: none;
-  }
-  .whatsapp-float-label {
-    display: none;
-  }
-  .whatsapp-float {
-    padding: 0.8rem;
-    border-radius: 50%;
-    bottom: 5.5rem;
   }
 }
 .reveal {
@@ -5903,5 +5847,45 @@ footer {
     width: 28px;
     height: 28px;
     bottom: 80px;
+  }
+  body {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-wrapper {
+    width: 100%;
+    padding-inline: 1rem;
+  }
+  .hero-name {
+    font-size: clamp(2rem, 11vw, 2.7rem);
+  }
+  .profile-frame {
+    width: min(290px, calc(100vw - 2rem));
+    height: auto;
+    aspect-ratio: 290 / 360;
+  }
+  .contact-left,
+  .contact-right {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

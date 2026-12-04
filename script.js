@@ -33,24 +33,8 @@ function type() {
   }
   setTimeout(type, del ? 55 : 85);
 }
-setTimeout(type, 1200);
+if (typedEl) setTimeout(type, 1200);
 
-// ---- MOBILE MENU TOGGLE ----------------------------------
-const navToggle = document.getElementById("navToggle");
-const navLinks = document.getElementById("navLinks");
-if (navToggle) {
-  navToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-    navToggle.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
-  });
-  // Close menu when a link is clicked
-  document.querySelectorAll(".nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("active");
-      navToggle.textContent = "☰";
-    });
-  });
-}
 const ropeGradientMap = [
   "linear-gradient(135deg, #2f5ad4, #5e90ff)",
   "linear-gradient(135deg, #b93147, #ec6a76)",
@@ -60,13 +44,19 @@ const ropeGradientMap = [
 ];
 const sideRopeFlags = document.querySelectorAll(".side-rope .rope-flag");
 const sideRopes = document.querySelectorAll(".side-rope");
+const mountainLayers = document.querySelectorAll(".mountain-layer");
+const prayerFlags = document.querySelectorAll(".prayer-flags");
+let lastColorOffset = -1;
 
 function updateSideRopes(scroll) {
   const colorOffset = Math.floor(scroll / 110);
-  sideRopeFlags.forEach((flag, index) => {
-    const colorIndex = (index + colorOffset) % ropeGradientMap.length;
-    flag.style.background = ropeGradientMap[colorIndex];
-  });
+  if (colorOffset !== lastColorOffset) {
+    sideRopeFlags.forEach((flag, index) => {
+      const colorIndex = (index + colorOffset) % ropeGradientMap.length;
+      flag.style.background = ropeGradientMap[colorIndex];
+    });
+    lastColorOffset = colorOffset;
+  }
 
   sideRopes.forEach((rope, index) => {
     const ropeShift = scroll * 0.05;
@@ -75,19 +65,26 @@ function updateSideRopes(scroll) {
   });
 }
 
-window.addEventListener("scroll", () => {
-  const scroll = window.scrollY;
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let scrollFrame = 0;
+  window.addEventListener("scroll", () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(() => {
+      scrollFrame = 0;
+      const scroll = window.scrollY;
 
-  document.querySelectorAll(".mountain-layer").forEach((el) => {
-    el.style.transform = `translateY(${scroll * 0.2}px)`;
-  });
+      mountainLayers.forEach((el) => {
+        el.style.transform = `translateY(${scroll * 0.2}px)`;
+      });
 
-  document.querySelectorAll(".prayer-flags").forEach((el) => {
-    el.style.transform = `translateY(${scroll * 0.4}px)`;
-  });
+      prayerFlags.forEach((el) => {
+        el.style.transform = `translateY(${scroll * 0.4}px)`;
+      });
 
-  updateSideRopes(scroll);
-});
+      updateSideRopes(scroll);
+    });
+  }, { passive: true });
+}
 const bird = document.querySelector(".bird-follow");
 
 document.addEventListener("mousemove", (e) => {
