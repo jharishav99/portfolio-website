@@ -51,22 +51,23 @@ The portfolio is organized into 13 dedicated, numbered pages for fast navigation
 ## Run Locally
 
 1. Clone the repository:
-  ## Run Locally
-
-1. Clone the repository:
    ```bash
-   git clone https://github.com/jharishav99/portfolio-website.git
+   git clone [https://github.com/jharishav99/portfolio-website.git](https://github.com/jharishav99/portfolio-website.git)
    cd portfolio-website
+   ```
 
+2. Open `index.html` directly in your browser, or run a local server (e.g., VS Code **Live Server** extension).
 
-   Open index.html directly in your browser, or run a local server (e.g., VS Code Live Server extension).
+---
 
-Deployment
-Every push to the main branch automatically triggers a GitHub Pages deployment to https://rishavjha.com.np.
+## Deployment
 
-Connect
-Website: rishavjha.com.np
+Every push to the `main` branch automatically triggers a **GitHub Pages** deployment to **[https://rishavjha.com.np](https://rishavjha.com.np)**.
 
-GitHub: @jharishav99
+---
 
-Email: jharishav99@gmail.com
+## Connect
+
+* **Website:** [rishavjha.com.np](https://rishavjha.com.np)
+* **GitHub:** [@jharishav99](https://github.com/jharishav99)
+* **Email:** jharishav99@gmail.com
