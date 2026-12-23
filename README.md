@@ -52,8 +52,7 @@ The portfolio is organized into 13 dedicated, numbered pages for fast navigation
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/jharishav99/portfolio-website.git](https://github.com/jharishav99/portfolio-website.git)
-   cd portfolio-website
+   git clone https://github.com/jharishav99/portfolio-website.git
    ```
 
 2. Open `index.html` directly in your browser, or run a local server (e.g., VS Code **Live Server** extension).
